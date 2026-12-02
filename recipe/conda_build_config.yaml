@@ -1,0 +1,3 @@
+# polars-cli enables the `nightly` feature of polars and pins a nightly toolchain upstream
+channel_sources:
+  - conda-forge/label/rust_dev,conda-forge
