@@ -6,7 +6,6 @@ package:
   version: ${{ version }}
 
 source:
-  # polars-cli moved into the polars monorepo after 0.9.0 (pola-rs/polars-cli is archived)
   url: https://github.com/pola-rs/polars/archive/refs/tags/polars-cli-${{ version }}.tar.gz
   sha256: 9d639c6696299618065f299393757625bc30213d2d8b7f8143aab0a762ea09f4
 
@@ -15,7 +14,6 @@ build:
   script:
     env:
       CARGO_PROFILE_RELEASE_STRIP: symbols
-      CARGO_PROFILE_RELEASE_LTO: fat
     content:
       # jemalloc needs to know about 64k pages on aarch64 / ppc64le
       - if: linux and (aarch64 or ppc64le)
@@ -34,7 +32,6 @@ requirements:
     - ${{ stdlib('c') }}
     - ${{ compiler('c') }}
     - ${{ compiler('cxx') }}
-    # nightly rust from conda-forge/label/rust_dev, see conda_build_config.yaml
     - ${{ compiler('rust') }}
     - cargo-bundle-licenses
     - cargo-auditable
