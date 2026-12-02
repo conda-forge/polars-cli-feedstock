@@ -1,30 +1,31 @@
 context:
-  version: "0.9.0"
+  version: "0.10.0"
 
 package:
   name: polars-cli
   version: ${{ version }}
 
 source:
-  url: https://github.com/pola-rs/polars-cli/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 8a3733bf50779c454ec014db0501d63318e6104ac9dd59aa4037688cfc34c126
+  url: https://github.com/pola-rs/polars/archive/refs/tags/polars-cli-${{ version }}.tar.gz
+  sha256: 9d639c6696299618065f299393757625bc30213d2d8b7f8143aab0a762ea09f4
 
 build:
-  number: 1
+  number: 0
   script:
     env:
       CARGO_PROFILE_RELEASE_STRIP: symbols
-      CARGO_PROFILE_RELEASE_LTO: fat
     content:
-      # ethnum 1.5.0 as pinned in Cargo.lock transmutes `()` into `TryFromIntError`,
-      # which no longer compiles since that type stopped being zero-sized. Fixed in 1.5.1.
-      - cargo update --package ethnum --precise 1.5.3
+      # jemalloc needs to know about 64k pages on aarch64 / ppc64le
+      - if: linux and (aarch64 or ppc64le)
+        then: export JEMALLOC_SYS_WITH_LG_PAGE=16
+      # aws-lc-sys only assembles its aarch64 sources with clang-cl
+      - if: target_platform == "win-arm64"
+        then: set AWS_LC_SYS_CC=clang-cl
       - if: unix
-        then:
-          - cargo auditable install --locked --no-track --bins --root ${{ PREFIX }} --path .
-        else:
-          - cargo auditable install --locked --no-track --bins --root %LIBRARY_PREFIX% --path .
-      - cargo-bundle-licenses --format yaml --output ./THIRDPARTY.yml
+        then: cargo auditable install --locked --no-track --bins --root ${{ PREFIX }} --path crates/polars-cli
+        else: cargo auditable install --locked --no-track --bins --root %LIBRARY_PREFIX% --path crates/polars-cli
+      - cd crates/polars-cli
+      - cargo-bundle-licenses --format yaml --output ../../THIRDPARTY.yml
 
 requirements:
   build:
@@ -34,11 +35,13 @@ requirements:
     - ${{ compiler('rust') }}
     - cargo-bundle-licenses
     - cargo-auditable
-    - if: linux
+    - cmake
+    - if: unix
       then:
-        # jemallocator is a linux-only dependency and jemalloc-sys builds the
-        # bundled jemalloc with configure + make
         - make
+    - if: target_platform == "win-arm64"
+      then:
+        - clang
 
 tests:
   - script:
@@ -50,19 +53,21 @@ tests:
       strict: true
 
 about:
-  homepage: https://github.com/pola-rs/polars-cli
-  summary: CLI interface for running SQL queries with Polars as backend
+  homepage: https://pola.rs
+  summary: Command-line SQL engine for Polars
   description: |
-    The Polars command line interface provides a convenient way to execute SQL
-    commands using Polars as a backend. Running `polars` without any arguments
-    starts an interactive shell in which SQL commands can be executed against
-    local files, with results printed as tables or written out as CSV, JSON,
-    Parquet, Arrow IPC or Markdown.
+    The `polars` command-line tool runs SQL on local and remote files with
+    the Polars query engine. It is a single compiled Rust binary and does not
+    need Python to start. Running `polars` without arguments starts an
+    interactive shell; `polars -c "<query>"` runs a single query, with results
+    printed as tables or written out as CSV, JSON, Parquet, Arrow IPC or
+    Markdown.
   license: MIT
   license_file:
     - LICENSE
     - THIRDPARTY.yml
-  repository: https://github.com/pola-rs/polars-cli
+  repository: https://github.com/pola-rs/polars
+  documentation: https://docs.pola.rs
 
 extra:
   recipe-maintainers:
