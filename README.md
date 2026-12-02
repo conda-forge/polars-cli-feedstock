@@ -3,19 +3,22 @@ About polars-cli-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/polars-cli-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/pola-rs/polars-cli
+Home: https://pola.rs/
 
 Package license: MIT
 
-Summary: CLI interface for running SQL queries with Polars as backend
+Summary: Command-line SQL engine for Polars
 
-Development: https://github.com/pola-rs/polars-cli
+Development: https://github.com/pola-rs/polars
 
-The Polars command line interface provides a convenient way to execute SQL
-commands using Polars as a backend. Running `polars` without any arguments
-starts an interactive shell in which SQL commands can be executed against
-local files, with results printed as tables or written out as CSV, JSON,
-Parquet, Arrow IPC or Markdown.
+Documentation: https://docs.pola.rs/
+
+The `polars` command-line tool runs SQL on local and remote files with
+the Polars query engine. It is a single compiled Rust binary and does not
+need Python to start. Running `polars` without arguments starts an
+interactive shell; `polars -c "<query>"` runs a single query, with results
+printed as tables or written out as CSV, JSON, Parquet, Arrow IPC or
+Markdown.
 
 Current build status
 ====================
@@ -162,6 +165,7 @@ mamba repoquery depends polars-cli --channel conda-forge
 </details>
 
 
+
 About conda-forge
 =================
 
@@ -176,9 +180,7 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[Azure](https://azure.microsoft.com/en-us/services/devops/), [GitHub](https://github.com/),
-[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/),
-[Drone](https://cloud.drone.io/welcome), and [TravisCI](https://travis-ci.com/)
+[Azure](https://azure.microsoft.com/en-us/services/devops/) and [GitHub](https://github.com/)
 it is possible to build and upload installable packages to the
 [conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
 channel for Linux, Windows and OSX respectively.
