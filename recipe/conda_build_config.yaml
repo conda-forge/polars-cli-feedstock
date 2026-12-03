@@ -1,5 +1,6 @@
 # polars-cli enables the `nightly` feature of polars and pins a nightly toolchain upstream
 channel_sources:
   - conda-forge/label/rust_dev,conda-forge
-github_actions_labels:               # [win and x86_64]
-  - namespace-profile-8cpu-on-win-64 # [win and x86_64]
+github_actions_labels:                    # [(win and x86_64) or (linux and aarch64)]
+  - namespace-profile-8cpu-on-win-64      # [win and x86_64]
+  - namespace-profile-8cpu-on-linux-aarch64 # [linux and aarch64]
