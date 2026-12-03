@@ -68,7 +68,7 @@ jobs:
             os: windows
             pagefile_size: 0
             resize_partitions: False
-            runs_on: ['windows-2022']
+            runs_on: ['namespace-profile-8cpu-on-win-64']
             tools_install_dir: D:\Miniforge
           - CONFIG: win_arm64_
             STORE_BUILD_ARTIFACTS: False
