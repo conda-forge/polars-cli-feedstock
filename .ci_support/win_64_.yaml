@@ -12,6 +12,8 @@ cxx_compiler:
 - vs
 cxx_compiler_version:
 - '2022'
+github_actions_labels:
+- namespace-profile-8cpu-on-win-64
 rust_compiler:
 - rust
 target_platform:

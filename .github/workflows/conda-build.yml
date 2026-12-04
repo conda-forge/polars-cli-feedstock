@@ -44,7 +44,7 @@ jobs:
             os: ubuntu
             pagefile_size: 15
             resize_partitions: False
-            runs_on: ['ubuntu-24.04-arm']
+            runs_on: ['namespace-profile-8cpu-on-linux-aarch64;container.privileged=true;container.mount-scratch=true']
             tools_install_dir: ~/miniforge3
           - CONFIG: linux_riscv64_
             DOCKER_IMAGE: quay.io/condaforge/linux-anvil-x86_64:alma10
@@ -68,7 +68,7 @@ jobs:
             os: windows
             pagefile_size: 0
             resize_partitions: False
-            runs_on: ['windows-2022']
+            runs_on: ['namespace-profile-8cpu-on-win-64']
             tools_install_dir: D:\Miniforge
           - CONFIG: win_arm64_
             STORE_BUILD_ARTIFACTS: False
